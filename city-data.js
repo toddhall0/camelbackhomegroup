@@ -36,12 +36,12 @@ var CITY_DATA = {
     {"name": "Cooley Station", "desc": "Master-planned community near the 202 with parks and modern homes."}
   ],
   "events": [
-    {"name": "Gilbert Days", "date": "November (Annual)", "desc": "Gilbert's signature community festival with a parade, carnival rides, live music, and food vendors in the Heritage District."},
-    {"name": "Hale Centre Theatre Season", "date": "Year-Round", "desc": "Award-winning professional theater company in downtown Gilbert with musicals, comedies, and dramas."},
     {"name": "Gilbert Farmers Market", "date": "Saturdays, Year-Round", "desc": "Weekly market in the Heritage District featuring local produce, artisan goods, and live music."},
-    {"name": "Gilbert Fine Art & Wine Festival", "date": "February (Annual)", "desc": "Juried fine art show featuring 150+ artists, live entertainment, and Arizona wine tasting."},
-    {"name": "Downtown Gilbert Holiday Celebrations", "date": "December", "desc": "Tree lighting ceremony, holiday market, and seasonal events throughout the Heritage District."},
-    {"name": "Riparian Preserve Events", "date": "Various", "desc": "Bird watching tours, nature walks, and community events at the 110-acre Riparian Preserve at Water Ranch."}
+    {"name": "Hale Centre Theatre Season", "date": "Year-Round", "desc": "Award-winning professional theater company in downtown Gilbert with musicals, comedies, and dramas."},
+    {"name": "Riparian Preserve Events", "date": "Various", "desc": "Bird watching tours, nature walks, and community events at the 110-acre Riparian Preserve at Water Ranch."},
+    {"name": "Water Tower Holiday Lighting", "date": "December 2026", "desc": "Gilbert's holiday kickoff at the newly transformed Water Tower Plaza in the Heritage District, with twinkling lights synced to holiday music nightly through the season."},
+    {"name": "Holiday Market at Gilbert Regional Park", "date": "Dec 4-5, 2026", "desc": "Free two-day holiday market at Gilbert Regional Park featuring local vendors, gifts, and Santa meet-and-greets."},
+    {"name": "Breakfast with Santa at HD South", "date": "Dec 5, 2026", "desc": "Annual HD South fundraiser at the Severson Center on Gilbert Road with breakfast, Santa photos, cookie decorating, and ornament making."}
   ]
 },
 "chandler": {
@@ -75,10 +75,11 @@ var CITY_DATA = {
   ],
   "events": [
     {"name": "Chandler Ostrich Festival", "date": "March (Annual)", "desc": "Iconic Chandler event featuring ostrich races, carnival, live music, and food — one of the Valley's most unique festivals."},
-    {"name": "Chandler Jazz Festival", "date": "March (Annual)", "desc": "Free outdoor jazz performances in downtown Chandler with national and regional artists."},
-    {"name": "Tumbleweed Tree Lighting", "date": "December (Annual)", "desc": "Chandler's holiday tradition — a 35-foot tree made of tumbleweeds, lit with thousands of lights."},
+    {"name": "Chandler Farmers Market", "date": "Thursdays, Year-Round", "desc": "Fresh local produce, artisan foods, and crafts in Dr. A.J. Chandler Park."},
     {"name": "Downtown Chandler Art Walk", "date": "Monthly", "desc": "Third Friday of each month featuring local artists, galleries, and live entertainment in downtown."},
-    {"name": "Chandler Farmers Market", "date": "Thursdays, Year-Round", "desc": "Fresh local produce, artisan foods, and crafts in Dr. A.J. Chandler Park."}
+    {"name": "Tumbleweed Tree Lighting & Parade of Lights", "date": "Dec 5, 2026", "desc": "Chandler's 70th annual holiday tradition in downtown Chandler — a glowing Parade of Lights followed by the lighting of the famous tumbleweed tree, on display through Jan 3, 2027."},
+    {"name": "Jack's Winter Wonderland", "date": "Dec 9, 2026", "desc": "Free Chandler for the Holidays evening event with family-friendly winter activities and seasonal fun."},
+    {"name": "Downtown Chandler Third Thursday Holiday Market", "date": "Dec 17, 2026", "desc": "Free holiday-themed evening market in downtown Chandler with local vendors, food, and entertainment."}
   ]
 },
 "scottsdale": {
@@ -112,12 +113,12 @@ var CITY_DATA = {
     {"name": "South Scottsdale", "desc": "Affordable options near Old Town with easy access to dining and nightlife."}
   ],
   "events": [
-    {"name": "Scottsdale Arabian Horse Show", "date": "February (Annual)", "desc": "The world's largest Arabian horse show, held at WestWorld of Scottsdale since 1955."},
-    {"name": "Barrett-Jackson Auto Auction", "date": "January (Annual)", "desc": "World-famous collector car auction drawing thousands to WestWorld each January."},
     {"name": "Scottsdale ArtWalk", "date": "Thursdays, Year-Round", "desc": "Weekly gallery walk through the Scottsdale Arts District with over 100 galleries."},
-    {"name": "Scottsdale Culinary Festival", "date": "April (Annual)", "desc": "Celebrating Scottsdale's dining scene with tastings, chef demos, and wine events."},
-    {"name": "Canal Convergence", "date": "November (Annual)", "desc": "Public art festival along the Scottsdale Waterfront with illuminated installations and performances."},
-    {"name": "Parada del Sol", "date": "February (Annual)", "desc": "Historic Western parade and rodeo celebrating Scottsdale's cowboy heritage."}
+    {"name": "Scottsdale Arabian Horse Show", "date": "February (Annual)", "desc": "The world's largest Arabian horse show, held at WestWorld of Scottsdale since 1955."},
+    {"name": "Parada del Sol", "date": "February (Annual)", "desc": "Historic Western parade and rodeo celebrating Scottsdale's cowboy heritage."},
+    {"name": "Meet Santa at the Old Town Farmers Market", "date": "Saturdays through Dec 19, 2026", "desc": "Old Town Scottsdale's popular Saturday farmers market adds a festive twist with visits from Santa."},
+    {"name": "Winter at the Waterfront", "date": "Saturdays, Dec 5-19, 2026", "desc": "Winter-themed evening stroll along the Scottsdale Waterfront with local musicians and holiday ambiance."},
+    {"name": "Barrett-Jackson Scottsdale Auction", "date": "Jan 23-31, 2027", "desc": "The world-famous collector car auction expands to nine full days at WestWorld of Scottsdale."}
   ]
 },
 "mesa": {
@@ -155,12 +156,12 @@ var CITY_DATA = {
     {"name": "Lehi Crossing", "desc": "Historic area near downtown with character homes and easy freeway access."}
   ],
   "events": [
-    {"name": "Chicago Cubs Spring Training", "date": "February - March", "desc": "Cactus League baseball at Sloan Park, one of the premier spring training facilities in Arizona."},
     {"name": "Mesa Arts Center Performances", "date": "Year-Round", "desc": "Arizona's largest arts center featuring Broadway shows, concerts, galleries, and community events."},
-    {"name": "Mesa Festival of the Arts", "date": "January - March (Weekends)", "desc": "Open-air juried art show at the Mesa Arts Center with 200+ artists, live music, and food."},
-    {"name": "Hohokam Stadium Events", "date": "Various", "desc": "Home of the Oakland Athletics spring training and various community sporting events."},
     {"name": "Downtown Mesa Art Walk", "date": "Monthly", "desc": "Second Friday of each month featuring gallery openings, live music, and local artists downtown."},
-    {"name": "Celebrate Mesa", "date": "March (Annual)", "desc": "The city's free community celebration with live entertainment, activities, and fireworks."}
+    {"name": "Mesa Festival of the Arts", "date": "January - March (Weekends)", "desc": "Open-air juried art show at the Mesa Arts Center with 200+ artists, live music, and food."},
+    {"name": "Merry Main Street", "date": "December 2026", "desc": "Downtown Mesa's six-week holiday festival with a four-story Christmas tree, ice rink, Santa visits, and Friday night live music on Main Street."},
+    {"name": "Mesa Arizona Temple Christmas Lights", "date": "Nov 27 - Dec 30, 2026", "desc": "Free nightly holiday light display in the Mesa Arizona Temple gardens on LeSueur, one of the Valley's most beloved traditions."},
+    {"name": "Menorah Lighting at The Post", "date": "Dec 7, 2026", "desc": "Downtown Mesa's 12-foot Menorah lighting ceremony at The Post, with a candle added each night of Hanukkah."}
   ]
 },
 "tempe": {
@@ -196,11 +197,12 @@ var CITY_DATA = {
     {"name": "Papago Park Area", "desc": "Homes near Papago Park with hiking, the zoo, and Desert Botanical Garden access."}
   ],
   "events": [
-    {"name": "Tempe Festival of the Arts", "date": "March & December (Biannual)", "desc": "One of the nation's top-rated fine art fairs, drawing 250,000+ visitors to Mill Avenue each year."},
+    {"name": "Tempe Festival of the Arts (Spring)", "date": "March (Annual)", "desc": "One of the nation's top-rated fine art fairs, drawing 250,000+ visitors to Mill Avenue each year."},
     {"name": "Ironman Arizona", "date": "November (Annual)", "desc": "Full Ironman triathlon centered around Tempe Town Lake, attracting athletes from around the world."},
     {"name": "Four Peaks Oktoberfest", "date": "October (Annual)", "desc": "Tempe Town Lake transforms into a Bavarian celebration with craft beer, German food, and live music."},
-    {"name": "ASU Football at Sun Devil Stadium", "date": "Fall Season", "desc": "Pac-12 football games at the newly renovated Sun Devil Stadium on ASU's campus."},
-    {"name": "Fantasy of Lights Boat Parade", "date": "December (Annual)", "desc": "Festively decorated boats parade across Tempe Town Lake in a beloved holiday tradition."}
+    {"name": "Fall Tempe Festival of the Arts", "date": "Dec 4-6, 2026", "desc": "Free fine art festival on Mill Avenue in downtown Tempe with hundreds of artists, food, and live entertainment."},
+    {"name": "Fantasy of Lights Boat Parade", "date": "Dec 12, 2026", "desc": "Festively decorated boats parade across Tempe Town Lake from Tempe Beach Park, capped by fireworks over the Mill Avenue Bridge."},
+    {"name": "World of Illumination: Reindeer Run", "date": "Nov 13, 2026 - Jan 3, 2027", "desc": "Drive-through holiday light show at Tempe Diablo Stadium featuring a reindeer-themed display."}
   ]
 },
 "phoenix": {
@@ -240,12 +242,12 @@ var CITY_DATA = {
     {"name": "South Mountain", "desc": "Diverse residential area near South Mountain Park, the largest municipal park in the US."}
   ],
   "events": [
-    {"name": "Phoenix Open (WM Phoenix Open)", "date": "February (Annual)", "desc": "The largest attended golf tournament in the world, held at TPC Scottsdale, drawing 700,000+ fans."},
+    {"name": "WM Phoenix Open", "date": "February (Annual)", "desc": "The largest attended golf tournament in the world, held at TPC Scottsdale, drawing 700,000+ fans."},
     {"name": "First Friday Art Walk", "date": "Monthly", "desc": "Phoenix's signature arts event on Roosevelt Row with gallery openings, food trucks, and live music."},
-    {"name": "Arizona State Fair", "date": "September - November", "desc": "Annual state fair at the Arizona State Fairgrounds with rides, concerts, exhibits, and fair food."},
     {"name": "Phoenix Film Festival", "date": "March (Annual)", "desc": "One of the largest film festivals in the Southwest, screening 150+ films from around the world."},
-    {"name": "Dia de los Muertos Festival", "date": "October - November", "desc": "Vibrant cultural celebration at Steele Indian School Park honoring Mexican heritage and traditions."},
-    {"name": "Phoenix Pride Festival", "date": "October (Annual)", "desc": "One of the Southwest's largest pride festivals with a parade, entertainment, and community events."}
+    {"name": "APS Electric Light Parade", "date": "Dec 5, 2026", "desc": "The 39th annual holiday parade of lighted floats rolling from Central Ave and Montebello Ave to 7th St and Indian School Rd, starting at 7 p.m."},
+    {"name": "ZooLights at the Phoenix Zoo", "date": "Nov 25, 2026 - Jan 15, 2027", "desc": "The Phoenix Zoo's nightly holiday light show with millions of lights, illuminated lanterns, and opening-night drone shows."},
+    {"name": "Tamale Festival & Toy Giveaway", "date": "Dec 13, 2026", "desc": "A holiday tamale festival and community toy giveaway at St. Mary's Basilica in downtown Phoenix."}
   ]
 },
 "peoria": {
@@ -282,9 +284,9 @@ var CITY_DATA = {
   "events": [
     {"name": "Padres & Mariners Spring Training", "date": "February - March", "desc": "Cactus League baseball at the Peoria Sports Complex, shared home of the Padres and Mariners."},
     {"name": "Peoria Arts & Cultural Festival", "date": "March (Annual)", "desc": "Community arts celebration in Old Town Peoria featuring local artists, live music, and food vendors."},
-    {"name": "Lake Pleasant Boat Parade", "date": "December (Annual)", "desc": "Holiday boat parade on Lake Pleasant with decorated watercraft and lakeside festivities."},
-    {"name": "Peoria Fall Festival", "date": "October (Annual)", "desc": "Family-friendly festival with pumpkin patches, hayrides, live entertainment, and food."},
-    {"name": "Rio Vista Community Park Events", "date": "Various", "desc": "Concerts, movie nights, and community gatherings at Peoria's premier park and recreation center."}
+    {"name": "Rio Vista Community Park Events", "date": "Various", "desc": "Concerts, movie nights, and community gatherings at Peoria's premier park and recreation center."},
+    {"name": "Old Town Peoria Holiday Festival", "date": "December 2026", "desc": "Free evening celebration in Old Town Peoria from Osuna Park to the Patena Community Center with a tree lighting, live music, Santa visits, and holiday shopping."},
+    {"name": "Peoria Night Market", "date": "Dec 18, 2026 & Jan 8, 2027", "desc": "Evening Asian food festival at Centennial Plaza Park with local food vendors, boba, desserts, and anime and artisan booths."}
   ]
 },
 "glendale": {
@@ -321,10 +323,10 @@ var CITY_DATA = {
   ],
   "events": [
     {"name": "Arizona Cardinals NFL Games", "date": "September - January", "desc": "NFL football at State Farm Stadium, one of the most advanced stadiums in the country with a retractable roof and field."},
-    {"name": "Glendale Glitters", "date": "November - January", "desc": "Glendale's spectacular holiday light display in historic downtown, one of the largest free holiday events in Arizona."},
     {"name": "Westgate Events & Concerts", "date": "Year-Round", "desc": "Live music, watch parties, seasonal festivals, and dining events at the Westgate Entertainment District."},
-    {"name": "Glendale Chocolate Affaire", "date": "February (Annual)", "desc": "Valentine's weekend celebration in downtown Glendale with chocolate vendors, live music, and arts."},
-    {"name": "Super Bowl & College Football Playoff", "date": "Periodic", "desc": "State Farm Stadium regularly hosts the Super Bowl, College Football Playoff, and Fiesta Bowl."}
+    {"name": "Glendale Glitters", "date": "Nightly through Jan 1, 2027", "desc": "Glendale's spectacular holiday light display in Murphy Park and historic downtown, lit nightly from 5 to 10 p.m. and one of the largest free holiday events in Arizona."},
+    {"name": "Movies By Moonlight", "date": "Dec 11, 2026 & Jan 22, 2027", "desc": "Free family movie nights under the holiday lights at Murphy Park in December and at Foothills Park South in January."},
+    {"name": "Glendale Chocolate Affaire", "date": "Feb 13-14, 2027", "desc": "Valentine's weekend celebration at the Glendale Civic Center with chocolate vendors, live music, and arts, with free admission and parking."}
   ]
 },
 "surprise": {
@@ -361,10 +363,11 @@ var CITY_DATA = {
   ],
   "events": [
     {"name": "Rangers & Royals Spring Training", "date": "February - March", "desc": "Cactus League baseball at Surprise Stadium, shared home of the Texas Rangers and Kansas City Royals."},
-    {"name": "Surprise Party", "date": "March (Annual)", "desc": "The city's annual community celebration with live music, carnival rides, food, and fireworks."},
-    {"name": "Surprise Fiesta Grande", "date": "October (Annual)", "desc": "Family-friendly cultural festival celebrating the city's diverse community with food, music, and activities."},
     {"name": "Movies & Music in the Park", "date": "Fall - Spring", "desc": "Free outdoor movie screenings and live concert series at Surprise Community Park."},
-    {"name": "White Tank Mountain Hikes", "date": "October - April", "desc": "Guided group hikes through the White Tank Mountain Regional Park, exploring petroglyphs and desert trails."}
+    {"name": "White Tank Mountain Hikes", "date": "October - April", "desc": "Guided group hikes through the White Tank Mountain Regional Park, exploring petroglyphs and desert trails."},
+    {"name": "Surprise Party", "date": "Dec 4-5, 2026", "desc": "The city's largest annual celebration at the Surprise Recreation Campus with live music, rides, and holiday fun, with free admission for a canned food or toy donation."},
+    {"name": "Sparkling Surprise", "date": "December 2026", "desc": "Free, self-guided nightly holiday light display at Surprise Community Park, open 5:30 to 10 p.m."},
+    {"name": "West Valley Chorale Lunchtime Concert", "date": "Dec 10, 2026", "desc": "Midday holiday choral performance at the West Valley Arts HQ Gallery in Surprise."}
   ]
 },
 "goodyear": {
@@ -400,10 +403,10 @@ var CITY_DATA = {
   ],
   "events": [
     {"name": "Goodyear Ballpark Spring Training", "date": "February - March", "desc": "Cactus League baseball at Goodyear Ballpark, spring training home of the Cleveland Guardians and Cincinnati Reds."},
-    {"name": "Goodyear Fall Festival", "date": "October (Annual)", "desc": "Community celebration with carnival rides, live entertainment, food vendors, and family activities."},
     {"name": "Estrella Stargazing Nights", "date": "Monthly (Fall - Spring)", "desc": "Guided stargazing events at Estrella Mountain Regional Park, one of the Valley's darkest sky locations."},
-    {"name": "PebbleCreek Art Show", "date": "Various", "desc": "Juried art exhibitions and community gallery events hosted by the PebbleCreek artist community."},
-    {"name": "Goodyear Concert Series", "date": "Fall - Spring", "desc": "Free outdoor concerts at the Goodyear Ballpark and city parks featuring local and regional acts."}
+    {"name": "Goodyear Concert Series", "date": "Fall - Spring", "desc": "Free outdoor concerts at the Goodyear Ballpark and city parks featuring local and regional acts."},
+    {"name": "Holidays on the Square", "date": "December 2026", "desc": "Goodyear Civic Square's Friday-night holiday series with a tree lighting, live performances, holiday movies, and The RinQ, a free synthetic ice-skating rink."},
+    {"name": "Arizona Balloon Classic", "date": "January 2027", "desc": "Three-day festival at Goodyear Ballpark with hot air balloon rides, tethered rides, a family fun zone, and festival food."}
   ]
 },
 "buckeye": {
@@ -439,10 +442,10 @@ var CITY_DATA = {
   ],
   "events": [
     {"name": "Buckeye Air Fair", "date": "February (Annual)", "desc": "Annual air show at Buckeye Municipal Airport with vintage aircraft, aerobatic performances, and family fun."},
-    {"name": "Buckeye Days", "date": "October (Annual)", "desc": "The city's hometown celebration with a parade, carnival, rodeo, live music, and food."},
-    {"name": "Verrado Fourth of July", "date": "July 4th (Annual)", "desc": "Verrado's Main Street celebration with a parade, live music, and one of the Valley's best fireworks shows."},
     {"name": "Skyline Regional Park Hikes", "date": "October - April", "desc": "Guided hikes and trail events in the Skyline Regional Park with panoramic Valley views."},
-    {"name": "Buckeye Main Street Farmers Market", "date": "Saturdays (Seasonal)", "desc": "Local produce, crafts, and food vendors in historic downtown Buckeye."}
+    {"name": "Buckeye Main Street Farmers Market", "date": "Saturdays (Seasonal)", "desc": "Local produce, crafts, and food vendors in historic downtown Buckeye."},
+    {"name": "Glow on Monroe Electric Light Parade", "date": "Dec 12, 2026", "desc": "Downtown Buckeye's annual nighttime holiday parade on Monroe Avenue, with local residents and businesses driving vehicles decorated in holiday lights."},
+    {"name": "Buckeye Holiday Lights", "date": "Nov 28, 2026 - Jan 1, 2027", "desc": "Nightly holiday light walkthrough at Sundance Park and other city locations, plus the city's 33-foot Christmas tree at the 6th Street Plaza."}
   ]
 },
 "queencreek": {
@@ -478,11 +481,11 @@ var CITY_DATA = {
     {"name": "Queen Creek Station", "desc": "Growing area near the town center with newer homes and proximity to shops and dining."}
   ],
   "events": [
+    {"name": "Queen Creek Olive Mill Events", "date": "Various", "desc": "Tours, tastings, and seasonal festivals at Arizona's only working olive mill and farm."},
     {"name": "Schnepf Farms Pumpkin & Chili Party", "date": "October (Annual)", "desc": "One of Arizona's largest fall festivals at Schnepf Farms with pumpkin patches, corn mazes, hayrides, and chili cook-offs."},
     {"name": "Schnepf Farms Peach Festival", "date": "May (Annual)", "desc": "Celebrating the peach harvest at Schnepf Farms with U-pick peaches, peach treats, and family activities."},
-    {"name": "Queen Creek Olive Mill Events", "date": "Various", "desc": "Tours, tastings, and seasonal festivals at Arizona's only working olive mill and farm."},
-    {"name": "Queen Creek Horse Days", "date": "Spring (Annual)", "desc": "Community equestrian events celebrating the town's horse culture with shows, demos, and clinics."},
-    {"name": "Founders Day", "date": "November (Annual)", "desc": "Queen Creek's community celebration honoring the town's agricultural roots with a parade and festival."}
+    {"name": "Christmas at Schnepf Farms", "date": "December 2026", "desc": "Schnepf Farms becomes a holiday wonderland with the Illumination Express train, light displays, Santa visits, and new this year Cookies and Carolers."},
+    {"name": "QC Hometown Christmas", "date": "December 2026", "desc": "The town's holiday tradition at Queen Creek Town Center with a tree lighting, Santa's Workshop activities, food trucks, and the Hometown Christmas Parade."}
   ]
 },
 "fountainhills": {
@@ -516,10 +519,10 @@ var CITY_DATA = {
   ],
   "events": [
     {"name": "Fountain Hills Great Fair", "date": "February & November (Biannual)", "desc": "One of the top-rated fine art and craft fairs in the nation, drawing 200,000+ visitors with 500+ artists."},
-    {"name": "Fountain Hills Thanksgiving Day Fountain Run", "date": "Thanksgiving (Annual)", "desc": "Popular 10K and 5K race through the scenic streets of Fountain Hills on Thanksgiving morning."},
     {"name": "Fountain Park Concert Series", "date": "Fall - Spring", "desc": "Free outdoor concerts in Fountain Park featuring local and regional musicians."},
-    {"name": "Dark Sky Festival", "date": "Fall (Annual)", "desc": "Stargazing event celebrating Fountain Hills' Dark Sky Community status with telescopes and astronomy talks."},
-    {"name": "St. Patrick's Day Fountain Greening", "date": "March 17 (Annual)", "desc": "The iconic fountain is dyed green for St. Patrick's Day, drawing visitors from across the Valley."}
+    {"name": "St. Patrick's Day Fountain Greening", "date": "March 17 (Annual)", "desc": "The iconic fountain is dyed green for St. Patrick's Day, drawing visitors from across the Valley."},
+    {"name": "Stroll in the Glow", "date": "Dec 5, 2026", "desc": "The 37th annual holiday kickoff on the Avenue of the Fountains with the lighting of the Avenue and town Christmas tree, Santa's fire-truck arrival, and a Balloon Glow at Fountain Park."},
+    {"name": "Light Up the Town Holiday Tour", "date": "Dec 14-31, 2026", "desc": "A town-wide tour of the best-decorated homes and businesses in Fountain Hills during the holiday season."}
   ]
 },
 "cavecreek": {
@@ -554,10 +557,10 @@ var CITY_DATA = {
   ],
   "events": [
     {"name": "Cave Creek Rodeo Days", "date": "March (Annual)", "desc": "A PRCA-sanctioned rodeo and Western festival with bull riding, barrel racing, a parade, and live country music."},
-    {"name": "Cave Creek Fiesta Days", "date": "March (Annual)", "desc": "Weeklong celebration of Cave Creek's Western heritage with a chili cook-off, music, and community events."},
     {"name": "Frontier Town Events", "date": "Year-Round", "desc": "Live music, Western shows, and seasonal celebrations at Cave Creek's iconic Frontier Town."},
-    {"name": "Cave Creek Bike Week", "date": "October (Annual)", "desc": "Motorcycle rally and festival drawing riders from across the Southwest to Cave Creek's saloons and desert roads."},
-    {"name": "Spur Cross Guided Hikes", "date": "October - April", "desc": "Guided nature hikes through the Spur Cross Ranch Conservation Area exploring archaeology and desert ecology."}
+    {"name": "Spur Cross Guided Hikes", "date": "October - April", "desc": "Guided nature hikes through the Spur Cross Ranch Conservation Area exploring archaeology and desert ecology."},
+    {"name": "Art at Frontier Town", "date": "Jan 1-3, 2027", "desc": "Free-admission arts and crafts show at Cave Creek's historic Frontier Town featuring regional artisans and handmade goods."},
+    {"name": "Cave Creek Fine Art & Wine Festival", "date": "January 2027", "desc": "Juried fine art show at Stagecoach Village pairing original works from more than 100 artists with Arizona wine tastings."}
   ]
 },
 "paradisevalley": {
@@ -592,10 +595,10 @@ var CITY_DATA = {
   ],
   "events": [
     {"name": "Camelback Mountain Sunrise Hikes", "date": "Year-Round", "desc": "Echo Canyon and Cholla trailheads provide access to one of Arizona's most iconic summit hikes."},
-    {"name": "Sanctuary Concert Series", "date": "Various", "desc": "Intimate musical performances and cultural events at the Sanctuary on Camelback Mountain resort."},
-    {"name": "Paradise Valley Arts Festival", "date": "Spring (Annual)", "desc": "Exclusive arts and culture event showcasing fine art, sculpture, and regional artists."},
     {"name": "Resort Season Events", "date": "October - May", "desc": "World-class dining events, spa weekends, and seasonal programming at Paradise Valley's luxury resorts."},
-    {"name": "Town of Paradise Valley Community Events", "date": "Various", "desc": "Neighborhood gatherings, holiday celebrations, and community meetings in this close-knit town."}
+    {"name": "Town of Paradise Valley Community Events", "date": "Various", "desc": "Neighborhood gatherings, holiday celebrations, and community meetings in this close-knit town."},
+    {"name": "Omni Lights Up the Holidays Tree Lighting", "date": "December 2026", "desc": "Free annual Christmas tree lighting in Cortijo Plaza at the Omni Scottsdale Resort & Spa at Montelucia with a live drumline, Santa photos, s'mores, and cookie decorating."},
+    {"name": "New Year's Eve Dinner at Sanctuary", "date": "Dec 31, 2026", "desc": "A New Year's Eve prix fixe dinner at Elements restaurant at Sanctuary Camelback Mountain, overlooking the Valley."}
   ]
 }
 };
