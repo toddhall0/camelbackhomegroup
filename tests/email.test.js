@@ -7,7 +7,7 @@ const AGENT_AUTH = "00000000-0000-0000-0000-00000000000a";
 const OTHER_AUTH = "00000000-0000-0000-0000-00000000000b";
 const ADMIN_AUTH = "00000000-0000-0000-0000-00000000000c";
 
-let db, send, sync, leadId, realFetch, graphCalls, inbox, failSend;
+let db, send, sync, signup, leadId, realFetch, graphCalls, inbox, failSend;
 
 const call = async (token, input) => {
   const res = await send({ httpMethod: "POST", headers: { authorization: `Bearer ${token}` }, body: JSON.stringify(input) });
@@ -21,6 +21,8 @@ before(async () => {
   db = await createDatabase();
   send = loadHandler(db, "crm-email");
   sync = loadHandler(db, "crm-email-sync");
+  const lead = loadHandler(db, "lead");
+  signup = async (body) => JSON.parse((await lead({ httpMethod: "POST", body: JSON.stringify(body) })).body);
   await db.exec(`INSERT INTO auth.users (id) VALUES ('${AGENT_AUTH}'), ('${OTHER_AUTH}'), ('${ADMIN_AUTH}')`);
   await db.query(
     `INSERT INTO agents (auth_id, first_name, last_name, email, phone, role) VALUES
@@ -138,6 +140,50 @@ test("sync saves mail from leads once and ignores everything else", async () => 
   assert.deepEqual(rows.map((r) => r.type), ["email_received"]);
   const lead = await db.query("SELECT last_active_at FROM leads WHERE id = $1", [leadId]);
   assert.ok(lead.rows[0].last_active_at);
+});
+
+// Who should hear about a lead: its agent and every admin, each from their own mailbox
+async function expectedAlertMailboxes(email) {
+  const { rows } = await db.query(
+    `SELECT a.email FROM agents a, leads l WHERE l.email = $1 AND (a.id = l.assigned_agent_id OR a.role = 'admin') ORDER BY a.email`,
+    [email]
+  );
+  return rows.map((r) => r.email);
+}
+const alerts = () => graphCalls.filter((c) => c.url.endsWith("/sendMail"));
+
+test("a new sign-up emails its agent and the admins", async () => {
+  const result = await signup({ firstName: "Nia", lastName: "Vale\nBcc: x", email: "nia@test.com", phone: "480-555-0199", source: "Website Registration Popup" });
+  assert.equal(result.crm, "supabase");
+
+  const sent = alerts();
+  const mailboxes = sent.map((c) => decodeURIComponent(c.url.split("/users/")[1].split("/")[0])).sort();
+  assert.deepEqual(mailboxes, await expectedAlertMailboxes("nia@test.com"));
+  for (const call of sent) {
+    const mailbox = decodeURIComponent(call.url.split("/users/")[1].split("/")[0]);
+    assert.equal(call.body.message.toRecipients[0].emailAddress.address, mailbox);
+    assert.equal(call.body.saveToSentItems, false);
+    assert.equal(call.body.message.subject, "New lead: Nia Vale Bcc: x");
+    assert.match(call.body.message.body.content, /Phone: 480-555-0199/);
+    assert.ok(call.body.message.body.content.includes(`/crm/lead.html?id=${result.leadId}`));
+  }
+});
+
+test("a partial sign-up is announced once, when it finishes", async () => {
+  await signup({ firstName: "Sam", email: "sam@test.com", source: "Website Popup (partial - name+email)" });
+  assert.equal(alerts().length, 0);
+
+  await signup({ action: "update", email: "sam@test.com", phone: "480-555-0111", source: "Website Registration Popup", completeSignup: true });
+  assert.equal(alerts().length, (await expectedAlertMailboxes("sam@test.com")).length);
+  assert.match(alerts()[0].body.message.body.content, /Phone: 480-555-0111/);
+});
+
+test("a failed alert never stops the lead being saved", async () => {
+  failSend = true;
+  const result = await signup({ firstName: "Lou", email: "lou@test.com" });
+  assert.equal(result.crm, "supabase");
+  const { rows } = await db.query("SELECT assigned_agent_id FROM leads WHERE email = 'lou@test.com'");
+  assert.ok(rows[0].assigned_agent_id);
 });
 
 test("one failing mailbox does not stop the others", async () => {
