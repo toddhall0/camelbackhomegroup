@@ -37,7 +37,7 @@ async function graph(token, path, { method = "GET", body, headers } = {}) {
 
 // sendMail needs only Mail.Send; creating a draft first would also need Mail.ReadWrite.
 // A copy still lands in the agent's Sent Items.
-async function sendMail(token, { mailbox, to, subject, body }) {
+async function sendMail(token, { mailbox, to, subject, body, saveToSentItems = true }) {
   await graph(token, `/users/${encodeURIComponent(mailbox)}/sendMail`, {
     method: "POST",
     body: {
@@ -46,7 +46,7 @@ async function sendMail(token, { mailbox, to, subject, body }) {
         body: { contentType: "Text", content: body },
         toRecipients: [{ emailAddress: { address: to } }],
       },
-      saveToSentItems: true,
+      saveToSentItems,
     },
   });
 }
