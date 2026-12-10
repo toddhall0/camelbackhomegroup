@@ -60,6 +60,10 @@ class Query {
     this.filters.push([column, values]);
     return this;
   }
+  lte(column, value) {
+    this.filters.push([column, value, "<="]);
+    return this;
+  }
   order(column) {
     this.tail += ` ORDER BY ${column}`;
     return this;
@@ -79,7 +83,7 @@ class Query {
     const bind = (value) => `$${params.push(value)}`;
     const where = () =>
       this.filters.length
-        ? ` WHERE ${this.filters.map(([c, v]) => (Array.isArray(v) ? `${c} = ANY(${bind(v)})` : `${c} = ${bind(v)}`)).join(" AND ")}`
+        ? ` WHERE ${this.filters.map(([c, v, op = "="]) => (Array.isArray(v) ? `${c} = ANY(${bind(v)})` : `${c} ${op} ${bind(v)}`)).join(" AND ")}`
         : "";
     const returning = this.returning ? ` RETURNING ${this.returning}` : "";
 

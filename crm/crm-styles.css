@@ -57,6 +57,11 @@ small{color:var(--text-light)}
 .crm-msg.inbound{background:var(--cream)}
 .crm-msg.failed{border-color:#cc624c}
 .crm-msg-body{white-space:pre-wrap;margin-top:6px}
+.crm-step{display:flex;flex-direction:column;gap:10px;margin-top:12px;min-width:0}
+.crm-step-head{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
+.crm-step-head input{width:80px;margin-left:6px}
+.crm-step-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:12px}
+.crm-enroll{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;padding:8px 0;border-bottom:1px solid var(--cream)}
 .crm-score-cold{background:#e8ebed;color:#5b6b75}
 .crm-score-warm{background:#dcebf5;color:#22618c}
 .crm-score-hot{background:#fbe6cf;color:#a85e12}

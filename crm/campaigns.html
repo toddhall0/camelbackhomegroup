@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Campaigns — Camelback CRM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="crm-styles.css">
+</head>
+<body>
+<main class="crm-main">
+  <div id="content"><div class="crm-empty">Loading…</div></div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="crm-app.js"></script>
+<script>
+(async function(){
+  var agent = await CRM.start('campaigns.html');
+  if(!agent) return;
+  var db = await CRM.getClient();
+  var esc = CRM.esc;
+  var content = document.getElementById('content');
+  var params = new URLSearchParams(location.search);
+
+  // trigger_type:trigger_value, as enrollInDrips in netlify/lib/crm.js reads them
+  var TRIGGERS = [
+    ['manual:','Only leads added by hand'],
+    ['lead_created:','Every new lead'],
+    ['lead_created:buyer','New buyer leads'],
+    ['lead_created:seller','New seller leads'],
+    ['lead_created:both','New buyer & seller leads'],
+    ['lead_created:investor','New investor leads']
+  ];
+  var ENROLLMENT_STATUSES = [['active','In progress'],['paused','Paused (lead replied)'],['completed','Finished'],['cancelled','Stopped']];
+  var FIELDS = '{{first_name}}, {{agent_name}}, {{agent_phone}}, {{agent_email}}, {{search_url}}';
+
+  function triggerKey(c){ return c.trigger_type+':'+(c.trigger_value||''); }
+
+  async function renderList(){
+    var campaigns = await db.from('drip_campaigns').select('id,name,description,trigger_type,trigger_value,is_active,created_at').order('created_at');
+    if(campaigns.error){ content.innerHTML = '<div class="crm-card crm-error">'+esc(campaigns.error.message)+'</div>'; return; }
+    var steps = await db.from('drip_steps').select('campaign_id').eq('is_active',true);
+    var enrollments = await db.from('drip_enrollments').select('campaign_id,status').limit(10000);
+    var count = function(rows, id, status){
+      return (rows.data||[]).filter(function(r){ return r.campaign_id===id && (!status || r.status===status); }).length;
+    };
+
+    content.innerHTML =
+      '<div class="crm-page-head"><h1>Campaigns</h1><a class="crm-btn" href="campaigns.html?new=1">New Campaign</a></div>'+
+      '<p class="crm-hint">Automated email sequences. Each email goes out from the lead\'s agent\'s own mailbox, between 7 AM and 7 PM.</p>'+
+      '<div class="crm-card crm-table-wrap"><table class="crm-table"><thead><tr>'+
+        '<th>Campaign</th><th>Who gets it</th><th>Emails</th><th>In progress</th><th>Finished</th><th>Status</th></tr></thead><tbody>'+
+      (campaigns.data.length ? campaigns.data.map(function(c){
+        return '<tr data-id="'+esc(c.id)+'"><td><a href="campaigns.html?id='+encodeURIComponent(c.id)+'">'+esc(c.name)+'</a>'+
+          (c.description?'<div class="crm-hint">'+esc(c.description)+'</div>':'')+'</td>'+
+          '<td>'+esc(CRM.label(TRIGGERS,triggerKey(c)))+'</td>'+
+          '<td>'+count(steps,c.id)+'</td><td>'+count(enrollments,c.id,'active')+'</td><td>'+count(enrollments,c.id,'completed')+'</td>'+
+          '<td><span class="crm-badge'+(c.is_active?' crm-status-new':'')+'">'+(c.is_active?'On':'Off')+'</span></td></tr>';
+      }).join('') : '<tr><td colspan="6" class="crm-empty">No campaigns yet. Create one to start emailing new leads automatically.</td></tr>')+
+      '</tbody></table></div>';
+
+    content.querySelector('tbody').addEventListener('click',function(e){
+      var row = e.target.closest('tr[data-id]');
+      if(row && !e.target.closest('a')) location.href = 'campaigns.html?id='+encodeURIComponent(row.dataset.id);
+    });
+  }
+
+  function stepHtml(step){
+    return '<div class="crm-card crm-step" data-step>'+
+      '<div class="crm-step-head"><label>Send on day <input name="day" type="number" min="0" max="365" required value="'+esc(step.delay_days||0)+'"></label>'+
+      '<span class="crm-hint">after the lead joins the campaign</span></div>'+
+      '<label>Subject<input name="subject" maxlength="200" required value="'+esc(step.subject||'')+'"></label>'+
+      '<label>Message<textarea name="body" rows="8" required>'+esc(step.body||'')+'</textarea></label>'+
+      '<div class="crm-step-actions"><button type="button" class="crm-btn crm-btn-plain" data-test>Send test to me</button>'+
+      '<button type="button" class="crm-link-btn" data-remove>Remove email</button></div></div>';
+  }
+
+  function sortSteps(){
+    var list = document.getElementById('steps');
+    Array.prototype.slice.call(list.children)
+      .sort(function(a,b){ return Number(a.querySelector('[name=day]').value) - Number(b.querySelector('[name=day]').value); })
+      .forEach(function(el){ list.appendChild(el); });
+  }
+
+  async function sendTest(stepEl, button){
+    button.disabled = true;
+    try{
+      var session = await db.auth.getSession();
+      var response = await fetch('/.netlify/functions/crm-drip-test',{
+        method:'POST',
+        headers:{'Content-Type':'application/json','Authorization':'Bearer '+session.data.session.access_token},
+        body:JSON.stringify({subject:stepEl.querySelector('[name=subject]').value, body:stepEl.querySelector('[name=body]').value})
+      });
+      var result = await response.json().catch(function(){ return {}; });
+      if(!response.ok) throw new Error(result.error || 'The test did not send.');
+      CRM.toast('Test sent to '+result.to+'.');
+    }catch(err){
+      CRM.toast(err.message, true);
+    }
+    button.disabled = false;
+  }
+
+  async function renderEnrolled(campaignId){
+    var box = document.getElementById('enrolled');
+    var result = await db.from('drip_enrollments')
+      .select('status,current_step,enrolled_at,next_send_at,last_sent_at,lead_id,leads(first_name,last_name,email,phone)')
+      .eq('campaign_id',campaignId).order('enrolled_at',{ascending:false}).limit(500);
+    if(result.error){ box.innerHTML = '<div class="crm-error">'+esc(result.error.message)+'</div>'; return; }
+    if(!result.data.length){ box.innerHTML = '<div class="crm-empty">No leads in this campaign yet.</div>'; return; }
+    box.innerHTML = '<div class="crm-table-wrap"><table class="crm-table"><thead><tr>'+
+      '<th>Lead</th><th>Status</th><th>Joined</th><th>Last email</th><th>Next email</th></tr></thead><tbody>'+
+      result.data.map(function(e){
+        return '<tr><td><a href="lead.html?id='+encodeURIComponent(e.lead_id)+'&tab=messages">'+esc(CRM.leadName(e.leads))+'</a></td>'+
+          '<td>'+esc(CRM.label(ENROLLMENT_STATUSES,e.status))+'</td><td>'+esc(CRM.formatDate(e.enrolled_at))+'</td>'+
+          '<td>'+esc(CRM.formatDateTime(e.last_sent_at))+'</td><td>'+esc(e.status==='active'?CRM.formatDateTime(e.next_send_at):'—')+'</td></tr>';
+      }).join('')+'</tbody></table></div>';
+  }
+
+  async function renderEditor(id){
+    var campaign = {name:'', description:'', trigger_type:'manual', trigger_value:null, is_active:false};
+    var steps = [{delay_days:0}];
+    if(id){
+      var found = await db.from('drip_campaigns').select('id,name,description,trigger_type,trigger_value,is_active').eq('id',id).maybeSingle();
+      if(found.error || !found.data){ content.innerHTML = '<div class="crm-card crm-error">'+esc(found.error ? found.error.message : 'Campaign not found.')+'</div>'; return; }
+      campaign = found.data;
+      var existing = await db.from('drip_steps').select('delay_days,subject,body').eq('campaign_id',id).eq('is_active',true).order('step_order');
+      if(existing.data && existing.data.length) steps = existing.data;
+    }
+    document.title = (id ? campaign.name : 'New Campaign')+' — Camelback CRM';
+
+    content.innerHTML =
+      '<p><a href="campaigns.html">&larr; All campaigns</a></p>'+
+      '<form id="campaignForm" class="crm-form">'+
+        '<div class="crm-card crm-form">'+
+          '<h1>'+esc(id ? campaign.name : 'New Campaign')+'</h1>'+
+          '<label>Name<input name="name" maxlength="120" required value="'+esc(campaign.name)+'"></label>'+
+          '<label>Description (for your team)<input name="description" maxlength="300" value="'+esc(campaign.description||'')+'"></label>'+
+          '<label>Who gets it<select name="trigger">'+CRM.options(TRIGGERS,triggerKey(campaign))+'</select></label>'+
+          '<span class="crm-hint">New leads join automatically when they sign up. Partial sign-ups join when they finish. Anyone can also be added by hand from their lead page.</span>'+
+          '<label class="crm-check"><input name="is_active" type="checkbox"'+(campaign.is_active?' checked':'')+'> Campaign is on</label>'+
+        '</div>'+
+        '<h2 class="crm-section-title crm-section-gap">Emails</h2>'+
+        '<span class="crm-hint">You can use '+esc(FIELDS)+' in the subject or message. Your signature, the mailing address and an unsubscribe link are added to every email. '+
+          'Day 0 goes out at the next hourly send between 7 AM and 7 PM. A lead never gets two emails from one campaign within a day. '+
+          'A lead stops getting emails when they reply, unsubscribe, or go under contract.</span>'+
+        '<div id="steps">'+steps.map(stepHtml).join('')+'</div>'+
+        '<div class="crm-step-actions"><button type="button" class="crm-btn crm-btn-plain" id="addStep">Add email</button></div>'+
+        '<div class="crm-step-actions crm-section-gap"><button class="crm-btn" type="submit">Save Campaign</button>'+
+          (id?'<button type="button" class="crm-link-btn" id="deleteCampaign">Delete campaign</button>':'')+'</div>'+
+      '</form>'+
+      (id?'<h2 class="crm-section-title crm-section-gap">Leads in this campaign</h2><div class="crm-card" id="enrolled"></div>':'');
+
+    var list = document.getElementById('steps');
+    document.getElementById('addStep').onclick = function(){
+      var days = Array.prototype.map.call(list.querySelectorAll('[name=day]'),function(i){ return Number(i.value)||0; });
+      var wrap = document.createElement('div');
+      wrap.innerHTML = stepHtml({delay_days: days.length ? Math.max.apply(null,days)+3 : 0});
+      list.appendChild(wrap.firstChild);
+      list.lastChild.querySelector('[name=subject]').focus();
+    };
+    list.addEventListener('click',function(e){
+      var stepEl = e.target.closest('[data-step]');
+      if(e.target.matches('[data-remove]')){
+        if(list.children.length===1){ CRM.toast('A campaign needs at least one email.', true); return; }
+        stepEl.remove();
+      }
+      if(e.target.matches('[data-test]')) sendTest(stepEl, e.target);
+    });
+    list.addEventListener('change',function(e){ if(e.target.name==='day') sortSteps(); });
+
+    document.getElementById('campaignForm').onsubmit = async function(e){
+      e.preventDefault();
+      var f = e.target;
+      var rows = Array.prototype.map.call(list.children,function(el){
+        return { day: Math.round(Number(el.querySelector('[name=day]').value)), subject: el.querySelector('[name=subject]').value.trim(), body: el.querySelector('[name=body]').value.trim() };
+      });
+      if(rows.some(function(r){ return !(r.day>=0 && r.day<=365); })){ CRM.toast('Days must be between 0 and 365.', true); return; }
+      if(rows.some(function(r){ return !r.subject || !r.body; })){ CRM.toast('Every email needs a subject and a message.', true); return; }
+      var days = rows.map(function(r){ return r.day; });
+      if(days.some(function(d,i){ return days.indexOf(d)!==i; })){ CRM.toast('Two emails are set for the same day. Give each its own day.', true); return; }
+
+      var trigger = f.trigger.value.split(':');
+      var fields = { name:f.name.value.trim(), description:f.description.value.trim()||null, trigger_type:trigger[0], trigger_value:trigger[1]||null, is_active:f.is_active.checked };
+      var saved = id
+        ? await db.from('drip_campaigns').update(fields).eq('id',id).select('id').single()
+        : await db.from('drip_campaigns').insert(Object.assign({created_by:agent.id},fields)).select('id').single();
+      if(saved.error){ CRM.toast(saved.error.message, true); return; }
+      var campaignId = saved.data.id;
+
+      // step_order is the day plus one (0 means nothing sent yet), so a lead's progress, the
+      // last step_order sent, still means the same thing after emails are added, removed or moved
+      var cleared = await db.from('drip_steps').delete().eq('campaign_id',campaignId);
+      if(cleared.error){ CRM.toast(cleared.error.message, true); return; }
+      var inserted = await db.from('drip_steps').insert(rows.map(function(r){
+        return { campaign_id:campaignId, step_order:r.day+1, delay_days:r.day, delay_hours:0, subject:r.subject, body:r.body, is_active:true };
+      }));
+      if(inserted.error){ CRM.toast('The campaign saved, but its emails did not: '+inserted.error.message, true); return; }
+      CRM.toast('Campaign saved.');
+      if(!id) location.href = 'campaigns.html?id='+encodeURIComponent(campaignId);
+      else renderEditor(id);
+    };
+
+    if(id){
+      document.getElementById('deleteCampaign').onclick = async function(){
+        if(!confirm('Delete "'+campaign.name+'"? Leads in it will stop getting its emails. This cannot be undone.')) return;
+        var removed = await db.from('drip_campaigns').delete().eq('id',id);
+        if(removed.error){ CRM.toast(removed.error.message, true); return; }
+        location.href = 'campaigns.html';
+      };
+      renderEnrolled(id);
+    }
+  }
+
+  if(params.get('id')) renderEditor(params.get('id'));
+  else if(params.get('new')) renderEditor(null);
+  else renderList();
+})();
+</script>
+</body>
+</html>

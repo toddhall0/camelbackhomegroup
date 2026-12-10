@@ -289,6 +289,7 @@
         '<label>Message<textarea id="emailBody" rows="6" required></textarea></label>'+
         '<div><button class="crm-btn" type="submit">Send Email</button></div>'+
       '</form>')+
+      '<div id="campaignBox" class="crm-section-gap"></div>'+
       '<div id="messageList"></div>';
 
     var form = document.getElementById('emailForm');
@@ -306,7 +307,69 @@
         loadMessages();
       }
     };
-    await loadMessages();
+    await Promise.all([loadCampaigns(), loadMessages()]);
+  }
+
+  var ENROLLMENT_STATUSES = [['active','In progress'],['paused','Paused (lead replied)'],['completed','Finished'],['cancelled','Stopped']];
+
+  async function loadCampaigns(){
+    var box = document.getElementById('campaignBox');
+    var enrolled = await db.from('drip_enrollments').select('id,campaign_id,status,next_send_at,last_sent_at,drip_campaigns(name)')
+      .eq('lead_id',leadId).order('enrolled_at',{ascending:false});
+    var campaigns = await db.from('drip_campaigns').select('id,name').eq('is_active',true).order('name');
+    if(enrolled.error || campaigns.error){ box.innerHTML = '<div class="crm-error">'+esc((enrolled.error||campaigns.error).message)+'</div>'; return; }
+
+    var running = enrolled.data.filter(function(e){ return e.status==='active' || e.status==='paused'; });
+    var available = campaigns.data.filter(function(c){ return !running.some(function(e){ return e.campaign_id===c.id; }); });
+    var blocker = composeBlocker();
+    box.innerHTML = '<h3>Campaigns</h3>'+
+      (enrolled.data.length ? enrolled.data.map(function(e){
+        var next = e.status==='active' && e.next_send_at ? ' · next email '+CRM.formatDateTime(e.next_send_at) : '';
+        return '<div class="crm-enroll"><span><a href="campaigns.html?id='+encodeURIComponent(e.campaign_id)+'">'+esc(e.drip_campaigns ? e.drip_campaigns.name : 'Campaign')+'</a> · '+
+          esc(CRM.label(ENROLLMENT_STATUSES,e.status))+esc(next)+'</span>'+
+          (canEdit() && e.status==='active' ? '<button class="crm-link-btn" data-stop="'+esc(e.id)+'">Stop</button>' : '')+
+          (canEdit() && e.status==='paused' && !blocker ? '<button class="crm-link-btn" data-resume="'+esc(e.id)+'">Resume</button>' : '')+'</div>';
+      }).join('') : '<p class="crm-hint">Not in any campaign.</p>')+
+      (blocker ? '' : available.length ?
+        '<form id="enrollForm" class="crm-step-actions"><select id="enrollCampaign" aria-label="Campaign">'+
+          CRM.options(available.map(function(c){ return [c.id,c.name]; }))+'</select>'+
+          '<button class="crm-btn crm-btn-plain" type="submit">Add to campaign</button></form>' : '');
+
+    box.querySelectorAll('[data-stop]').forEach(function(btn){
+      btn.onclick = async function(){
+        var result = await db.from('drip_enrollments').update({status:'cancelled', next_send_at:null}).eq('id',btn.dataset.stop);
+        if(result.error) CRM.toast(result.error.message, true);
+        loadCampaigns();
+      };
+    });
+    box.querySelectorAll('[data-resume]').forEach(function(btn){
+      btn.onclick = async function(){
+        var now = new Date().toISOString();
+        var result = await db.from('drip_enrollments').update({status:'active', next_send_at:now, resumed_at:now}).eq('id',btn.dataset.resume);
+        if(result.error) CRM.toast(result.error.message, true);
+        loadCampaigns();
+      };
+    });
+    var form = document.getElementById('enrollForm');
+    if(form) form.onsubmit = async function(e){
+      e.preventDefault();
+      var campaignId = document.getElementById('enrollCampaign').value;
+      var first = await db.from('drip_steps').select('delay_days,delay_hours').eq('campaign_id',campaignId).eq('is_active',true).order('step_order').limit(1);
+      if(first.error || !first.data.length){ CRM.toast('That campaign has no emails yet.', true); return; }
+      var now = Date.now();
+      var fields = {
+        status:'active', current_step:0, enrolled_at:new Date(now).toISOString(), last_sent_at:null, resumed_at:null,
+        next_send_at:new Date(now + ((first.data[0].delay_days||0)*24 + (first.data[0].delay_hours||0))*3600000).toISOString()
+      };
+      // A lead who finished or was stopped earlier starts the campaign over
+      var previous = enrolled.data.filter(function(x){ return x.campaign_id===campaignId; })[0];
+      var result = previous
+        ? await db.from('drip_enrollments').update(fields).eq('id',previous.id)
+        : await db.from('drip_enrollments').insert(Object.assign({lead_id:leadId, campaign_id:campaignId}, fields));
+      if(result.error){ CRM.toast(result.error.message, true); return; }
+      CRM.toast('Added to the campaign.');
+      loadCampaigns();
+    };
   }
 
   async function loadMessages(){
