@@ -159,4 +159,15 @@ async function saveContact(db, { email, phone, firstName, lastName, source, lead
   return { lead, created, source: leadData.source };
 }
 
-module.exports = { unwrap, normalizeEmail, ensureLead, logActivity, saveContact, enrollInDrips, alertNewLead };
+// The active agent behind a dashboard request's "Authorization: Bearer <session token>"
+async function signedInAgent(db, authorization) {
+  const token = (authorization || "").replace(/^Bearer /, "");
+  if (!token) return null;
+  const { data } = await db.auth.getUser(token);
+  if (!data || !data.user) return null;
+  return unwrap(
+    await db.from("agents").select("id, first_name, last_name, email, phone, role").eq("auth_id", data.user.id).eq("is_active", true).maybeSingle()
+  );
+}
+
+module.exports = { unwrap, normalizeEmail, ensureLead, logActivity, saveContact, enrollInDrips, alertNewLead, signedInAgent };

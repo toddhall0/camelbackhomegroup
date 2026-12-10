@@ -16,7 +16,8 @@ window.CRM = (function(){
 
   var NAV = [
     ['index.html','Dashboard','M3 12l9-8 9 8M5 10v10h14V10'],
-    ['leads.html','Leads','M16 20v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 10a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM22 20v-2a4 4 0 0 0-3-3.9M16 2.1a4 4 0 0 1 0 7.8']
+    ['leads.html','Leads','M16 20v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 10a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM22 20v-2a4 4 0 0 0-3-3.9M16 2.1a4 4 0 0 1 0 7.8'],
+    ['campaigns.html','Campaigns','M4 6h16v12H4zM4 7l8 6 8-6']
   ];
 
   var db = null, agent = null;
@@ -98,6 +99,7 @@ window.CRM = (function(){
       case 'chat_message': return 'Chatted with Kathy';
       case 'email_sent': return 'Email sent';
       case 'email_received': return 'Email received';
+      case 'email_opt_out': return 'Unsubscribed from emails';
       case 'note': return 'Note';
       case 'status_change': return 'Status changed';
       case 'agent_assigned': return 'Agent assigned';

@@ -6,7 +6,7 @@
 //   MS_TENANT_ID, MS_CLIENT_ID, MS_CLIENT_SECRET  (see netlify/lib/microsoft.js)
 
 const { createClient } = require("@supabase/supabase-js");
-const { unwrap, logActivity } = require("../lib/crm");
+const { unwrap, logActivity, signedInAgent } = require("../lib/crm");
 const { isConfigured, getToken, sendMail } = require("../lib/microsoft");
 
 const MAX_SUBJECT = 200;
@@ -14,16 +14,6 @@ const MAX_BODY = 20000;
 
 const headers = { "Content-Type": "application/json" };
 const reply = (statusCode, body) => ({ statusCode, headers, body: JSON.stringify(body) });
-
-async function signedInAgent(db, authorization) {
-  const token = (authorization || "").replace(/^Bearer /, "");
-  if (!token) return null;
-  const { data } = await db.auth.getUser(token);
-  if (!data || !data.user) return null;
-  return unwrap(
-    await db.from("agents").select("id, first_name, last_name, email, phone, role").eq("auth_id", data.user.id).eq("is_active", true).maybeSingle()
-  );
-}
 
 exports.handler = async (event) => {
   if (event.httpMethod !== "POST") return reply(405, { error: "Method not allowed" });

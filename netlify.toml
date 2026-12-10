@@ -5,6 +5,9 @@
 [functions."crm-email-sync"]
   schedule = "0 14 * * *"  # 7 AM Arizona time (cron is UTC)
 
+[functions."crm-drip-send"]
+  schedule = "0 0-2,14-23 * * *"  # hourly, 7 AM to 7 PM Arizona time
+
 [[headers]]
   for = "/*"
   [headers.values]
