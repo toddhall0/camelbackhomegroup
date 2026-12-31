@@ -80,6 +80,23 @@ async function recordEvents(db, leadId, events) {
   }
 }
 
+// Keeps proof that this person agreed to texts: the wording their form showed, the number, when
+// and where. Without the proof there is no consent, and a failure here never loses the lead.
+async function recordSmsConsent(db, leadId, body, headers = {}) {
+  const phone = String(body.phone || "").trim();
+  if (typeof body.smsConsent !== "string" || !body.smsConsent.trim() || !phone) return;
+  try {
+    await logActivity(db, leadId, "sms_consent", {
+      message: body.smsConsent.trim().slice(0, 1000),
+      page_url: headers.referer || null,
+      metadata: { phone, ip: headers["x-nf-client-connection-ip"] || null, user_agent: headers["user-agent"] || null },
+    });
+    unwrap(await db.from("leads").update({ sms_consent_at: new Date().toISOString(), sms_consent_phone: phone }).eq("id", leadId));
+  } catch (err) {
+    console.error("text consent not recorded for lead", leadId, err.message);
+  }
+}
+
 exports.handler = async (event) => {
   const headers = {
     "Access-Control-Allow-Origin": "*",
@@ -263,6 +280,7 @@ exports.handler = async (event) => {
       if (note && !note.startsWith(LEGACY_FAVORITES_MARKER)) {
         await logActivity(db, lead.id, "note", { message: note });
       }
+      await recordSmsConsent(db, lead.id, body, event.headers);
       if (body.completeSignup) {
         await enrollInDrips(db, lead);
         await alertNewLead(db, lead.id);
@@ -286,6 +304,8 @@ exports.handler = async (event) => {
       leadType: LEAD_TYPES.includes(body.leadType) ? body.leadType : null,
       createdMessage: "Website lead registration",
     });
+
+    await recordSmsConsent(db, lead.id, body, event.headers);
 
     if (note || propertyAddress) {
       await logActivity(db, lead.id, leadType === "property_inquiry" ? "property_inquiry" : "form_submit", {

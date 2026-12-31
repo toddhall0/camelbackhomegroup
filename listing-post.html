@@ -271,7 +271,7 @@ background:rgba(22,58,73,0.94);backdrop-filter:blur(12px);padding:0 32px}
 <div class="footer-bottom">
 <div class="footer-copy">&copy; 2026 Camelback Home Group. All rights reserved.</div>
 <div class="footer-legal">
-<a href="#">Privacy Policy</a>
+<a href="/privacy.html">Privacy Policy</a>
 <a href="#">Terms of Service</a>
 </div>
 </div>
@@ -535,6 +535,7 @@ background:rgba(22,58,73,0.94);backdrop-filter:blur(12px);padding:0 32px}
       propertyAddress: post.title,
       propertyMlsId: String(post.propertyId || ''),
       source: 'Listing Spotlight Inquiry',
+      smsConsent: typeof window.chgSmsConsent === 'function' ? window.chgSmsConsent('chgSmsForm') : '',
       note: 'Find Out More on listing spotlight: ' + post.title +
         (post.mlsNumber ? ' (MLS# ' + post.mlsNumber + ')' : '') +
         '\nPage: ' + window.location.href +

@@ -269,6 +269,7 @@
       '<input id="kathyLLName" type="text" placeholder="Last name" style="width:100%;padding:9px 12px;border:1px solid #e0d8cc;border-radius:8px;font-family:Jost,sans-serif;font-size:0.88rem;margin-bottom:8px;background:#faf8f5;color:#162d38;outline:none">' +
       '<input id="kathyLEmail" type="email" placeholder="Email" style="width:100%;padding:9px 12px;border:1px solid #e0d8cc;border-radius:8px;font-family:Jost,sans-serif;font-size:0.88rem;margin-bottom:8px;background:#faf8f5;color:#162d38;outline:none">' +
       '<input id="kathyLPhone" type="tel" placeholder="Phone" style="width:100%;padding:9px 12px;border:1px solid #e0d8cc;border-radius:8px;font-family:Jost,sans-serif;font-size:0.88rem;margin-bottom:10px;background:#faf8f5;color:#162d38;outline:none">' +
+      (typeof window.chgSmsConsentHtml === 'function' ? window.chgSmsConsentHtml('chgSmsChat') : '') +
       '<button id="kathyLSubmit" style="width:100%;padding:11px;background:var(--gold,#cc624c);color:#fff;border:none;border-radius:8px;font-family:Jost,sans-serif;font-size:0.9rem;font-weight:500;cursor:pointer;transition:background 0.2s">Continue</button>';
     messagesEl.insertBefore(formDiv, typingEl);
     scrollToBottom();
@@ -294,12 +295,13 @@
       if(!em || em.indexOf('@')===-1){document.getElementById('kathyLEmail').style.borderColor='#cc624c';return}
       if(!ph){document.getElementById('kathyLPhone').style.borderColor='#cc624c';return}
 
+      var smsConsent = typeof window.chgSmsConsent === 'function' ? window.chgSmsConsent('chgSmsChat') : '';
       formDiv.remove();
       listingLeadCaptured = true;
       inputEl.disabled = false;
       inputEl.placeholder = 'Type your message...';
 
-      var userData = {firstName:fn,lastName:ln,email:em,phone:ph};
+      var userData = {firstName:fn,lastName:ln,email:em,phone:ph,smsConsent:smsConsent};
       pushListingLead(userData, listingIntent === 'contact' ? 'Agent request from listing spotlight' : 'Question about listing spotlight');
 
       if(listingIntent === 'contact'){
@@ -323,6 +325,7 @@
         email:user.email,
         phone:user.phone,
         source:'Listing Spotlight Chat',
+        smsConsent:user.smsConsent,
         note: note + ': ' + titleText + ' (' + location.href + ')'
       })
     }).catch(function(){});
