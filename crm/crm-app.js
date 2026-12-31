@@ -12,7 +12,7 @@ window.CRM = (function(){
   // Named columns, never '*': agents have no access to leads.password_hash
   var LEAD_COLUMNS = 'id,first_name,last_name,email,phone,source,source_detail,landing_page,status,lead_type,'+
     'assigned_agent_id,score,preferred_cities,min_price,max_price,total_page_views,total_listing_views,'+
-    'total_favorites,last_active_at,short_summary,email_opt_out,tags,created_at';
+    'total_favorites,last_active_at,short_summary,email_opt_out,sms_consent_at,sms_consent_phone,tags,created_at';
 
   var NAV = [
     ['index.html','Dashboard','M3 12l9-8 9 8M5 10v10h14V10'],
@@ -100,6 +100,7 @@ window.CRM = (function(){
       case 'email_sent': return 'Email sent';
       case 'email_received': return 'Email received';
       case 'email_opt_out': return 'Unsubscribed from emails';
+      case 'sms_consent': return 'Agreed to text messages';
       case 'note': return 'Note';
       case 'status_change': return 'Status changed';
       case 'agent_assigned': return 'Agent assigned';

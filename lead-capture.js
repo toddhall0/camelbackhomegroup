@@ -356,6 +356,26 @@
   style.textContent='@keyframes chgConfettiFall{0%{opacity:1;transform:translateY(0) rotate(0deg)}100%{opacity:0;transform:translateY(320px) rotate(720deg)}}';
   document.head.appendChild(style);
 
+  // Text message consent. Texts need their own opt-in: unticked, optional, and worded here only.
+  // The wording shown is sent with the form and kept as proof, so change it freely.
+  var SMS_CONSENT='I agree to receive marketing and informational text messages, including automated and AI-assisted ones, from Camelback Home Group at the number I provided. '+
+    'Consent is optional and not a condition of any purchase or service. Message frequency varies. Message and data rates may apply. Reply STOP to opt out or HELP for help.';
+  window.chgSmsConsentHtml=function(id){
+    return '<label for="'+id+'" style="display:flex;gap:10px;align-items:flex-start;margin:0 0 16px;font:400 0.75rem/1.45 Jost,Helvetica,sans-serif;letter-spacing:0;text-transform:none;text-align:left;color:#3d5a68;cursor:pointer">'+
+      '<input type="checkbox" id="'+id+'" style="flex:none;width:18px;height:18px;margin:1px 0 0;padding:0;accent-color:#cc624c;cursor:pointer">'+
+      '<span>'+SMS_CONSENT+' See our <a href="/privacy.html" target="_blank" rel="noopener" style="color:#b04a35;text-decoration:underline">Privacy Policy</a> and '+
+      '<a href="/privacy.html#texting" target="_blank" rel="noopener" style="color:#b04a35;text-decoration:underline">texting terms</a>.</span></label>';
+  };
+  // The wording they agreed to, or '' if the box isn't ticked
+  window.chgSmsConsent=function(id){
+    var box=document.getElementById(id);
+    return box&&box.checked===true?SMS_CONSENT:'';
+  };
+  // Adds the box under the phone field of the page's client form
+  document.querySelectorAll('form[name="contact"] input[type="tel"],#leadForm input[type="tel"],#valForm input[type="tel"]').forEach(function(phone){
+    (phone.closest('.form-row')||phone.closest('.form-group')).insertAdjacentHTML('afterend',window.chgSmsConsentHtml('chgSmsForm'));
+  });
+
   var popup=null, partialData={};
 
   function showPopup(){
@@ -390,6 +410,7 @@
         '<h3 style="font-family:Cormorant Garamond,Georgia,serif;font-size:1.6rem;color:#162d38;margin-bottom:6px;text-align:center">Almost done!</h3>'+
         '<p style="font-size:0.9rem;color:#6a8290;margin-bottom:24px;line-height:1.6;text-align:center">Add your phone so an agent can reach you about properties you love.</p>'+
         '<input id="chgPhone" type="tel" placeholder="(480) 555-1234" style="width:100%;font-family:Jost,sans-serif;font-size:1rem;padding:14px 16px;border:1px solid #e0d8cc;background:#faf8f5;color:#162d38;outline:none;border-radius:10px;margin-bottom:16px">'+
+        window.chgSmsConsentHtml('chgSmsPopup')+
         '<button id="chgSubmit" style="width:100%;padding:15px;font-family:Jost,sans-serif;font-size:0.95rem;font-weight:500;letter-spacing:0.04em;background:#cc624c;color:#fff;border:none;cursor:pointer;border-radius:10px">Create My Account</button>'+
         '<button id="chgB3" style="width:100%;padding:12px;font-family:Jost,sans-serif;font-size:0.88rem;color:#6a8290;background:none;border:none;cursor:pointer;margin-top:4px">&larr; Back</button>'+
         '<p style="font-size:0.72rem;color:#b0a898;margin-top:14px;text-align:center;line-height:1.4">By signing up, you agree to be contacted by Camelback Home Group.</p>'+
@@ -427,7 +448,7 @@
 
     // Enter key triggers the current step's button
     ov.addEventListener('keydown',function(e){
-      if(e.key==='Enter'){
+      if(e.key==='Enter'&&e.target.tagName!=='A'){
         e.preventDefault();
         if(document.getElementById('chgS1').style.display!=='none') document.getElementById('chgN1').click();
         else if(document.getElementById('chgS2').style.display!=='none') document.getElementById('chgN2').click();
@@ -484,6 +505,7 @@
         email:partialData.email,
         phone:partialData.phone,
         source:'Website Registration Popup',
+        smsConsent:window.chgSmsConsent('chgSmsPopup'),
         completeSignup:true
       });
       // Add browsing activity as a note on the lead's timeline
@@ -555,6 +577,7 @@
       email:d.get('email'),
       phone:d.get('phone'),
       source:'Website Contact Form',
+      smsConsent:window.chgSmsConsent('chgSmsForm'),
       note:'Contact form'+(interest?' ('+interest+')':'')+(message?'\n\n'+message:''),
       events:window.chgTakeBrowsing()
     });

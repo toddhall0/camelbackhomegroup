@@ -127,6 +127,14 @@
     await db.from('activities').insert({lead_id:leadId, type:type, message:message, created_by:agent.id});
   }
 
+  // Consent only covers the number it was given with
+  function textConsent(){
+    var digits = function(v){ return String(v||'').replace(/\D/g,'').slice(-10); };
+    if(!lead.sms_consent_at) return 'Has not agreed to texts';
+    if(digits(lead.phone)!==digits(lead.sms_consent_phone)) return 'Agreed to texts at a different number ('+lead.sms_consent_phone+')';
+    return 'Agreed to texts '+CRM.formatDateTime(lead.sms_consent_at);
+  }
+
   function renderHeader(){
     var contact = [lead.email, lead.phone].filter(Boolean).join(' · ') || 'No contact details';
     var agentOptions = [['','Unassigned']].concat(agents.map(function(a){ return [a.id, CRM.agentName(a)]; }));
@@ -136,6 +144,7 @@
         '<div class="crm-lead-contact">'+esc(contact)+'</div>'+
         '<p>'+CRM.statusBadge(lead.status)+' '+CRM.scoreBadge(lead.score)+' <span class="crm-badge">'+esc(CRM.label(CRM.SOURCES,lead.source))+'</span>'+CRM.partialBadge(lead)+'</p>'+
         (lead.email_opt_out?'<div class="crm-hint">Opted out of marketing email</div>':'')+
+        (lead.phone?'<div class="crm-hint">'+esc(textConsent())+'</div>':'')+
       '</div>'+
       '<div class="crm-lead-controls">'+
         '<label>Status<select id="leadStatus"'+locked+'>'+CRM.options(CRM.STATUSES,lead.status)+'</select></label>'+
